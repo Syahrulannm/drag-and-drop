@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drag and drop</title>
+  </head>
+  <style>
+    div {
+      margin-top: 2rem;
+      background-color: rgb(15, 102, 102);
+      padding: 2rem;
+      border-radius: 2rem;
+    }
+  </style>
+  <body>
+    <h1>Sample Drag and Drop</h1>
+    <form><input type="file" id="input" name="input_file" /></form>
+    <div id="dropbox" class="drop">
+      <img width="300px" id="image" src="drop.png" alt="drop" />
+    </div>
+    <script type="text/javascript">
+      let dropbox;
+      dropbox = document.getElementById("dropbox");
+      dropbox.addEventListener("dragenter", dragenter, false);
+      dropbox.addEventListener("dragover", dragover, false);
+      dropbox.addEventListener("drop", drop, false);
+
+      function dragenter(e) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+      function dragover(e) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+      function drop(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        document.getElementById("input").files = files;
+      }
+    </script>
+  </body>
+</html>
